@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#234638">
+  <title>Sa3a — Interactive Product Walkthrough</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="workbench">
+    <header class="presenter-bar">
+      <div class="brand-lockup">
+        <span class="brand-mark">Sa3a</span>
+        <span class="brand-caption">PRODUCT WALKTHROUGH</span>
+      </div>
+      <div class="sequence">
+        <div class="sequence-heading">
+          <span id="step-label">01 / 10</span>
+          <strong id="step-name">Home</strong>
+        </div>
+        <div id="progress" class="progress" aria-label="Presentation progress"></div>
+      </div>
+      <div class="presenter-tools">
+        <div class="state-control" role="group" aria-label="Preview button states">
+          <span>حالة الزر</span>
+          <button type="button" data-state="default" aria-pressed="true">عادي</button>
+          <button type="button" data-state="hover" aria-pressed="false">Hover</button>
+          <button type="button" data-state="pressed" aria-pressed="false">ضغط</button>
+        </div>
+        <button class="deck-button" id="previous" type="button" aria-label="Previous screen">السابق</button>
+        <button class="deck-button deck-button-primary" id="next" type="button" aria-label="Next screen">التالي <span aria-hidden="true">→</span></button>
+      </div>
+    </header>
+
+    <section class="talk-track" aria-live="polite">
+      <div>
+        <p class="talk-eyebrow">SA3A · SKILL EXCHANGE</p>
+        <h1 id="talk-title">الصفحة الرئيسية</h1>
+      </div>
+      <p id="talk-note">نبدأ بفكرة المنتج: كل ساعة مساعدة تساوي رصيد وقت، من غير تبادل أموال.</p>
+      <button class="fullscreen-button" id="fullscreen" type="button">ملء الشاشة ⛶</button>
+    </section>
+
+    <section class="site-window" aria-label="Interactive Sa3a website demo">
+      <div class="window-bar">
+        <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div id="address" class="address">sa3a.community/home</div>
+        <span class="live-indicator"><i></i> LIVE DEMO</span>
+      </div>
+      <div id="demo-app" data-button-state="default">
+        <div id="screen-root"></div>
+      </div>
+    </section>
+
+    <footer class="deck-footer">
+      <p id="journey-label">LEARNING JOURNEY <span>·</span> Explore → Request → Meet → Confirm → Review</p>
+      <p><kbd>←</kbd> <kbd>→</kbd> للتنقل بين الشاشات</p>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="modal-root"></div>
+</body>
+</html>
